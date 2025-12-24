@@ -1,0 +1,16 @@
+# MCP Banking Workflows Server Dependencies
+
+# Model Context Protocol
+mcp
+
+# Excel file handling
+openpyxl
+
+# Word document handling
+python-docx
+
+# PowerPoint handling
+python-pptx
+
+# Testing
+pytest

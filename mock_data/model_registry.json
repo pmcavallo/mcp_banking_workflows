@@ -1,0 +1,748 @@
+{
+  "models": [
+    {
+      "model_id": "CRE-PD-001",
+      "model_name": "CRE-PD",
+      "full_name": "Commercial Real Estate - Probability of Default",
+      "current_version": "4.2",
+      "validation_status": "APPROVED",
+      "validation_date": "2024-11-15",
+      "file_path": "mock_data/models/CRE_PD_v4.2.sas",
+      "file_hash": "sha256:a3c7f8e9d2b4a1c6f5e8d9a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2",
+      "model_type": "Credit Risk",
+      "risk_rating": "HIGH",
+      "last_updated": "2024-11-15T14:30:00Z",
+      "validator": "Jane Smith",
+      "business_owner": "Commercial Real Estate Risk Team",
+      "model_description": "Logistic regression model for predicting probability of default on commercial real estate loans. Incorporates DSCR, LTV, property type, and macroeconomic factors.",
+      "key_variables": [
+        "DSCR",
+        "LTV",
+        "property_type",
+        "unemployment_rate",
+        "loan_age"
+      ],
+      "performance_metrics": {
+        "auc_roc": 0.842,
+        "gini_coefficient": 0.684,
+        "ks_statistic": 0.523
+      },
+      "dependencies": [],
+      "downstream_consumers": [
+        "CECL-CRE-001",
+        "STRESS-TEST-001",
+        "MODEL-MONITOR-001"
+      ],
+      "data_sources": [
+        "Loan Origination System",
+        "Property Valuation System",
+        "Bureau of Labor Statistics (unemployment_rate)"
+      ],
+      "notes": "Current production champion. Uses unemployment_rate from BLS for macroeconomic sensitivity."
+    },
+    {
+      "model_id": "CRE-LGD-001",
+      "model_name": "CRE-LGD",
+      "full_name": "Commercial Real Estate - Loss Given Default",
+      "current_version": "3.1",
+      "validation_status": "APPROVED",
+      "validation_date": "2024-10-22",
+      "file_path": "mock_data/models/CRE_LGD_v3.1.sas",
+      "file_hash": "sha256:7c9e2f4a8b3d1e6f5a9c7d2b4e8f1a5c3d9e7f2a6b8c4d1e9f7a3c5b2d8e6f4a",
+      "model_type": "Credit Risk",
+      "risk_rating": "HIGH",
+      "last_updated": "2024-10-22T09:15:00Z",
+      "validator": "Robert Chen",
+      "business_owner": "Commercial Real Estate Risk Team",
+      "model_description": "Linear regression model for estimating loss severity given default on commercial real estate loans. Considers collateral value deterioration, recovery costs, workout timeline, and market conditions.",
+      "key_variables": [
+        "LTV_at_default",
+        "property_value_decline",
+        "recovery_costs",
+        "time_to_resolution",
+        "segment"
+      ],
+      "performance_metrics": {
+        "r_squared": 0.712,
+        "mean_absolute_error": 0.087,
+        "rmse": 0.123
+      },
+      "dependencies": [],
+      "downstream_consumers": [
+        "CECL-CRE-001",
+        "MODEL-MONITOR-001"
+      ],
+      "data_sources": [
+        "Collections System",
+        "Property Valuation System",
+        "Recovery Database"
+      ],
+      "notes": "Companion model to CRE-PD. Used for CECL reserve calculations."
+    },
+    {
+      "model_id": "CNI-PD-001",
+      "model_name": "CNI-PD",
+      "full_name": "Commercial & Industrial - Probability of Default",
+      "current_version": "5.0",
+      "validation_status": "UNDER_REVIEW",
+      "validation_date": "2024-12-01",
+      "file_path": "mock_data/models/CNI_PD_v5.0.py",
+      "file_hash": "sha256:d8f3a7e2c9b5d1f6a4c8e7b3d9f2a6c5e1f8b4d7a3c6e9f5b2d8a1c7e4f9b6a3",
+      "model_type": "Credit Risk - Machine Learning",
+      "technology": "Python + scikit-learn",
+      "algorithm": "Gradient Boosting Classifier",
+      "risk_rating": "HIGH",
+      "last_updated": "2024-12-01T16:45:00Z",
+      "validator": "Maria Garcia",
+      "business_owner": "Commercial & Industrial Lending Risk Team",
+      "model_description": "Python-based machine learning ensemble model using gradient boosting to predict probability of default on commercial and industrial loans. Incorporates financial ratios, industry risk scores, payment history, and operational metrics.",
+      "key_variables": [
+        "debt_to_equity",
+        "current_ratio",
+        "ebitda_margin",
+        "industry_risk_score",
+        "payment_delinquency_count",
+        "revenue_volatility"
+      ],
+      "performance_metrics": {
+        "auc_roc": 0.876,
+        "gini_coefficient": 0.752,
+        "ks_statistic": 0.591,
+        "accuracy": 0.893,
+        "cv_mean_auc": 0.871
+      },
+      "dependencies": [],
+      "downstream_consumers": [
+        "CECL-CNI-001",
+        "STRESS-TEST-001",
+        "MODEL-MONITOR-001"
+      ],
+      "data_sources": [
+        "Financial Statement Analysis System",
+        "Industry Classification System",
+        "Payment History Database"
+      ],
+      "notes": "Python-based gradient boosting model. Under validation review - expected approval December 15, 2024. Demonstrates technology diversity in model portfolio (Python vs SAS)."
+    },
+    {
+      "model_id": "RES-MORT-PD-001",
+      "model_name": "RES-MORT-PD",
+      "full_name": "Residential Mortgage - Probability of Default",
+      "current_version": "4.5",
+      "validation_status": "APPROVED",
+      "validation_date": "2024-09-20",
+      "file_path": "mock_data/models/RES_MORT_PD_v4.5.sas",
+      "file_hash": "sha256:b5e8d2c7a9f3e1d4b6c8a2f5d7e9c3b1a4f6d8e2c5a7b9d1f3e6c8a4b2d7f5e9",
+      "model_type": "Credit Risk",
+      "risk_rating": "MEDIUM",
+      "last_updated": "2024-09-20T11:20:00Z",
+      "validator": "Robert Chen",
+      "business_owner": "Residential Lending Risk Team",
+      "model_description": "Logistic regression model for predicting probability of default on residential mortgages. Incorporates borrower credit profile, loan characteristics, and macroeconomic indicators.",
+      "key_variables": [
+        "credit_score",
+        "dti_ratio",
+        "ltv",
+        "loan_age",
+        "unemployment_rate"
+      ],
+      "performance_metrics": {
+        "auc_roc": 0.834,
+        "gini_coefficient": 0.668,
+        "ks_statistic": 0.512
+      },
+      "dependencies": [],
+      "downstream_consumers": [
+        "CECL-RES-001",
+        "STRESS-TEST-001",
+        "MODEL-MONITOR-001"
+      ],
+      "data_sources": [
+        "Loan Origination System",
+        "Credit Bureau Data",
+        "Bureau of Labor Statistics (unemployment_rate)"
+      ],
+      "notes": "Core residential mortgage PD model. Uses unemployment_rate from BLS for macroeconomic sensitivity."
+    },
+    {
+      "model_id": "CC-PD-001",
+      "model_name": "CC-PD",
+      "full_name": "Credit Card - Probability of Default",
+      "current_version": "3.2",
+      "validation_status": "APPROVED",
+      "validation_date": "2024-08-15",
+      "file_path": "mock_data/models/CC_PD_v3.2.sas",
+      "file_hash": "sha256:c3f7e9a2d5b8c1f4e6a9d2b7c5f8e1a4d6b9c2f5e7a1d3b6c8f4e9a2d5b7c1f3",
+      "model_type": "Credit Risk",
+      "risk_rating": "MEDIUM",
+      "last_updated": "2024-08-15T14:45:00Z",
+      "validator": "Maria Garcia",
+      "business_owner": "Consumer Credit Risk Team",
+      "model_description": "Logistic regression model for predicting probability of default on credit card accounts. Uses credit bureau data and account behavior patterns.",
+      "key_variables": [
+        "credit_score",
+        "utilization_rate",
+        "payment_history",
+        "account_age"
+      ],
+      "performance_metrics": {
+        "auc_roc": 0.812,
+        "gini_coefficient": 0.624,
+        "ks_statistic": 0.489
+      },
+      "dependencies": [],
+      "downstream_consumers": [
+        "CECL-CARDS-001",
+        "STRESS-TEST-001",
+        "MODEL-MONITOR-001"
+      ],
+      "data_sources": [
+        "Credit Card System",
+        "Credit Bureau Data",
+        "Account Management System"
+      ],
+      "notes": "Consumer credit card default prediction. Monthly refresh cycle."
+    },
+    {
+      "model_id": "AUTO-PD-001",
+      "model_name": "AUTO-PD",
+      "full_name": "Auto Loan - Probability of Default",
+      "current_version": "2.8",
+      "validation_status": "APPROVED",
+      "validation_date": "2024-07-10",
+      "file_path": "mock_data/models/AUTO_PD_v2.8.sas",
+      "file_hash": "sha256:d7f2e5a8c3b6d1f9e4a7c2b5d8f1e3a6c9b2d5f7e1a4b8c3d6f9e2a5b7c1d4f8",
+      "model_type": "Credit Risk",
+      "risk_rating": "MEDIUM",
+      "last_updated": "2024-07-10T09:30:00Z",
+      "validator": "Michael Thompson",
+      "business_owner": "Auto Lending Risk Team",
+      "model_description": "Logistic regression model for predicting probability of default on auto loans. Incorporates borrower creditworthiness, vehicle characteristics, and loan terms.",
+      "key_variables": [
+        "credit_score",
+        "ltv",
+        "loan_term",
+        "vehicle_age",
+        "income_ratio"
+      ],
+      "performance_metrics": {
+        "auc_roc": 0.798,
+        "gini_coefficient": 0.596,
+        "ks_statistic": 0.467
+      },
+      "dependencies": [],
+      "downstream_consumers": [
+        "CECL-AUTO-001",
+        "STRESS-TEST-001"
+      ],
+      "data_sources": [
+        "Auto Loan Origination System",
+        "Credit Bureau Data",
+        "Vehicle Valuation Database"
+      ],
+      "notes": "Auto loan default prediction model. Includes new and used vehicle segments."
+    },
+    {
+      "model_id": "SB-PD-001",
+      "model_name": "SB-PD",
+      "full_name": "Small Business - Probability of Default",
+      "current_version": "3.0",
+      "validation_status": "APPROVED",
+      "validation_date": "2024-06-22",
+      "file_path": "mock_data/models/SB_PD_v3.0.sas",
+      "file_hash": "sha256:e8c4f6a2d9b5e1c7f3a6d2b8c5f9e2a4d7b1c6f8e3a5d9b2c4f7e1a6d3b5c8f2",
+      "model_type": "Credit Risk",
+      "risk_rating": "HIGH",
+      "last_updated": "2024-06-22T16:15:00Z",
+      "validator": "Jane Smith",
+      "business_owner": "Small Business Lending Risk Team",
+      "model_description": "Logistic regression model for predicting probability of default on small business loans. Combines business financials with owner credit profile.",
+      "key_variables": [
+        "business_age",
+        "revenue",
+        "debt_to_income",
+        "industry_code",
+        "owner_credit_score"
+      ],
+      "performance_metrics": {
+        "auc_roc": 0.789,
+        "gini_coefficient": 0.578,
+        "ks_statistic": 0.445
+      },
+      "dependencies": [],
+      "downstream_consumers": [
+        "CECL-SB-001",
+        "STRESS-TEST-001"
+      ],
+      "data_sources": [
+        "Small Business Lending System",
+        "Business Financial Database",
+        "Credit Bureau Data"
+      ],
+      "notes": "Small business lending PD model. Supports SBA-guaranteed and conventional loans."
+    },
+    {
+      "model_id": "CECL-CRE-001",
+      "model_name": "CECL-CRE",
+      "full_name": "CECL Reserve Model - Commercial Real Estate",
+      "current_version": "2.1",
+      "validation_status": "APPROVED",
+      "validation_date": "2024-10-30",
+      "file_path": "mock_data/models/CECL_CRE_v2.1.sas",
+      "file_hash": "sha256:f9d3e7a5c2b8f1e4d6a9c3b7f2e5a8d1c4b6f9e2a7d3b5c8f1e6a4d2b7c9f5e3",
+      "model_type": "Reserve Calculation",
+      "risk_rating": "HIGH",
+      "last_updated": "2024-10-30T13:25:00Z",
+      "validator": "Robert Chen",
+      "business_owner": "CECL Reserve Team",
+      "model_description": "CECL lifetime expected credit loss reserve calculation for commercial real estate portfolio. Combines PD and LGD projections over remaining loan life with prepayment assumptions.",
+      "key_variables": [
+        "pd_score",
+        "lgd_score",
+        "ead",
+        "remaining_term",
+        "prepayment_rate"
+      ],
+      "performance_metrics": {
+        "mae": 0.023,
+        "rmse": 0.034,
+        "bias": 0.002
+      },
+      "dependencies": [
+        "CRE-PD-001",
+        "CRE-LGD-001"
+      ],
+      "downstream_consumers": [
+        "ECON-CAPITAL-001",
+        "STRESS-TEST-001"
+      ],
+      "data_sources": [
+        "Loan Servicing System",
+        "CRE-PD Model Output",
+        "CRE-LGD Model Output"
+      ],
+      "notes": "CECL reserve calculation for CRE portfolio. Depends on CRE-PD and CRE-LGD outputs. Monthly calculation cycle."
+    },
+    {
+      "model_id": "CECL-CNI-001",
+      "model_name": "CECL-CNI",
+      "full_name": "CECL Reserve Model - Commercial & Industrial",
+      "current_version": "1.8",
+      "validation_status": "UNDER_REVIEW",
+      "validation_date": "2024-11-20",
+      "file_path": "mock_data/models/CECL_CNI_v1.8.py",
+      "file_hash": "sha256:a2d7f5e9c3b6a1f8e4d2c7b5f9e3a6d1c8b4f7e2a5d9c3b6f1e8a4d7c2b5f9e1",
+      "model_type": "Reserve Calculation",
+      "technology": "Python + pandas",
+      "risk_rating": "HIGH",
+      "last_updated": "2024-11-20T10:40:00Z",
+      "validator": "Maria Garcia",
+      "business_owner": "CECL Reserve Team",
+      "model_description": "CECL lifetime expected credit loss reserve calculation for commercial and industrial portfolio. Python-based implementation using CNI-PD outputs.",
+      "key_variables": [
+        "pd_score",
+        "lgd_estimate",
+        "ead",
+        "facility_type"
+      ],
+      "performance_metrics": {
+        "mae": 0.028,
+        "rmse": 0.041,
+        "bias": -0.003
+      },
+      "dependencies": [
+        "CNI-PD-001"
+      ],
+      "downstream_consumers": [
+        "ECON-CAPITAL-001",
+        "STRESS-TEST-001"
+      ],
+      "data_sources": [
+        "C&I Loan System",
+        "CNI-PD Model Output"
+      ],
+      "notes": "CECL reserve for C&I portfolio. Under review pending CNI-PD v5.0 approval. Expected approval December 15, 2024."
+    },
+    {
+      "model_id": "CECL-RES-001",
+      "model_name": "CECL-RES",
+      "full_name": "CECL Reserve Model - Residential Mortgage",
+      "current_version": "3.3",
+      "validation_status": "APPROVED",
+      "validation_date": "2024-09-25",
+      "file_path": "mock_data/models/CECL_RES_v3.3.sas",
+      "file_hash": "sha256:b6e3f8a4c1d9b2f7e5a8c3d6f1e9a2b5c7d4f8e1a6b3c9d2f5e7a4c8b1d6f3e9",
+      "model_type": "Reserve Calculation",
+      "risk_rating": "MEDIUM",
+      "last_updated": "2024-09-25T15:50:00Z",
+      "validator": "Michael Thompson",
+      "business_owner": "CECL Reserve Team",
+      "model_description": "CECL lifetime expected credit loss reserve calculation for residential mortgage portfolio. Incorporates prepayment modeling and property price forecasts.",
+      "key_variables": [
+        "pd_score",
+        "lgd_estimate",
+        "ead",
+        "prepayment_speed"
+      ],
+      "performance_metrics": {
+        "mae": 0.019,
+        "rmse": 0.028,
+        "bias": 0.001
+      },
+      "dependencies": [
+        "RES-MORT-PD-001"
+      ],
+      "downstream_consumers": [
+        "ECON-CAPITAL-001",
+        "STRESS-TEST-001"
+      ],
+      "data_sources": [
+        "Mortgage Servicing System",
+        "RES-MORT-PD Model Output",
+        "Property Price Index Database"
+      ],
+      "notes": "CECL reserve for residential mortgage portfolio. Includes conventional and government-backed mortgages."
+    },
+    {
+      "model_id": "CECL-CARDS-001",
+      "model_name": "CECL-CARDS",
+      "full_name": "CECL Reserve Model - Credit Cards",
+      "current_version": "2.4",
+      "validation_status": "APPROVED",
+      "validation_date": "2024-08-20",
+      "file_path": "mock_data/models/CECL_CARDS_v2.4.sas",
+      "file_hash": "sha256:c7f4e2a9d5b1c8f3e6a2d7b4c9f5e1a3d8b6c2f7e4a9d1b5c3f8e6a4d2b9c7f1",
+      "model_type": "Reserve Calculation",
+      "risk_rating": "MEDIUM",
+      "last_updated": "2024-08-20T12:10:00Z",
+      "validator": "Jane Smith",
+      "business_owner": "CECL Reserve Team",
+      "model_description": "CECL lifetime expected credit loss reserve calculation for credit card portfolio. Uses vintage-based loss curves.",
+      "key_variables": [
+        "pd_score",
+        "lgd_estimate",
+        "ead",
+        "vintage_cohort"
+      ],
+      "performance_metrics": {
+        "mae": 0.031,
+        "rmse": 0.047,
+        "bias": -0.002
+      },
+      "dependencies": [
+        "CC-PD-001"
+      ],
+      "downstream_consumers": [
+        "ECON-CAPITAL-001"
+      ],
+      "data_sources": [
+        "Credit Card System",
+        "CC-PD Model Output",
+        "Recovery Database"
+      ],
+      "notes": "CECL reserve for credit card portfolio. Monthly refresh with vintage tracking."
+    },
+    {
+      "model_id": "CECL-AUTO-001",
+      "model_name": "CECL-AUTO",
+      "full_name": "CECL Reserve Model - Auto Loans",
+      "current_version": "1.9",
+      "validation_status": "APPROVED",
+      "validation_date": "2024-07-15",
+      "file_path": "mock_data/models/CECL_AUTO_v1.9.sas",
+      "file_hash": "sha256:d5e9f3a7c2b8d1f6e4a9c3b7f5e2a8d1c6b4f9e3a7d2b5c8f1e6a4d9c3b7f2e5",
+      "model_type": "Reserve Calculation",
+      "risk_rating": "MEDIUM",
+      "last_updated": "2024-07-15T11:35:00Z",
+      "validator": "Robert Chen",
+      "business_owner": "CECL Reserve Team",
+      "model_description": "CECL lifetime expected credit loss reserve calculation for auto loan portfolio. Incorporates vehicle depreciation curves.",
+      "key_variables": [
+        "pd_score",
+        "lgd_estimate",
+        "ead",
+        "vehicle_depreciation"
+      ],
+      "performance_metrics": {
+        "mae": 0.026,
+        "rmse": 0.038,
+        "bias": 0.001
+      },
+      "dependencies": [
+        "AUTO-PD-001"
+      ],
+      "downstream_consumers": [
+        "ECON-CAPITAL-001"
+      ],
+      "data_sources": [
+        "Auto Loan System",
+        "AUTO-PD Model Output",
+        "Vehicle Valuation Database"
+      ],
+      "notes": "CECL reserve for auto loan portfolio. Separate calculations for new and used vehicles."
+    },
+    {
+      "model_id": "CECL-SB-001",
+      "model_name": "CECL-SB",
+      "full_name": "CECL Reserve Model - Small Business",
+      "current_version": "1.5",
+      "validation_status": "APPROVED",
+      "validation_date": "2024-06-28",
+      "file_path": "mock_data/models/CECL_SB_v1.5.sas",
+      "file_hash": "sha256:e6f2a8c4d9b3e1f7a5c8d2b6f9e4a2d7c1b5f8e3a6d9c2b4f7e1a5d3c8b6f9e2",
+      "model_type": "Reserve Calculation",
+      "risk_rating": "HIGH",
+      "last_updated": "2024-06-28T14:20:00Z",
+      "validator": "Maria Garcia",
+      "business_owner": "CECL Reserve Team",
+      "model_description": "CECL lifetime expected credit loss reserve calculation for small business portfolio. Accounts for guarantee recoveries on SBA loans.",
+      "key_variables": [
+        "pd_score",
+        "lgd_estimate",
+        "ead",
+        "guarantee_percentage"
+      ],
+      "performance_metrics": {
+        "mae": 0.034,
+        "rmse": 0.049,
+        "bias": -0.004
+      },
+      "dependencies": [
+        "SB-PD-001"
+      ],
+      "downstream_consumers": [
+        "ECON-CAPITAL-001"
+      ],
+      "data_sources": [
+        "Small Business Lending System",
+        "SB-PD Model Output",
+        "SBA Guarantee Database"
+      ],
+      "notes": "CECL reserve for small business portfolio. Adjusts for SBA guarantee recoveries."
+    },
+    {
+      "model_id": "ECON-CAPITAL-001",
+      "model_name": "ECON-CAPITAL",
+      "full_name": "Economic Capital Model",
+      "current_version": "4.2",
+      "validation_status": "APPROVED",
+      "validation_date": "2024-08-30",
+      "file_path": "mock_data/models/ECON_CAPITAL_v4.2.py",
+      "file_hash": "sha256:f7a3e9c5d2b8f1e6a4c9d3b7f5e2a8d1c6b4f9e3a7d2c5b8f1e6a4d9c3b7f5e2",
+      "model_type": "Capital Calculation",
+      "technology": "Python + NumPy",
+      "risk_rating": "CRITICAL",
+      "last_updated": "2024-08-30T16:05:00Z",
+      "validator": "Jane Smith",
+      "business_owner": "Enterprise Risk Management",
+      "model_description": "Enterprise economic capital calculation aggregating credit risk across all portfolios. Uses Monte Carlo simulation for tail risk estimation at 99.9% confidence level.",
+      "key_variables": [
+        "total_reserves",
+        "unexpected_loss",
+        "correlation_factor",
+        "confidence_level"
+      ],
+      "performance_metrics": {
+        "coverage_ratio": 0.995,
+        "capital_adequacy": 1.12
+      },
+      "dependencies": [
+        "CECL-CRE-001",
+        "CECL-CNI-001",
+        "CECL-RES-001",
+        "CECL-CARDS-001",
+        "CECL-AUTO-001",
+        "CECL-SB-001"
+      ],
+      "downstream_consumers": [
+        "STRESS-TEST-001"
+      ],
+      "data_sources": [
+        "All CECL Model Outputs",
+        "Portfolio Database",
+        "Correlation Matrix Database"
+      ],
+      "notes": "Enterprise economic capital calculation. Aggregates all CECL reserve outputs with correlation adjustments. Critical for capital planning and stress testing."
+    },
+    {
+      "model_id": "STRESS-TEST-001",
+      "model_name": "STRESS-TEST",
+      "full_name": "Enterprise Stress Testing Framework",
+      "current_version": "3.1",
+      "validation_status": "APPROVED",
+      "validation_date": "2024-10-15",
+      "file_path": "mock_data/models/STRESS_TEST_v3.1.py",
+      "file_hash": "sha256:a8c5f2e9d3b7a1f6e4c9d2b8f5e3a7d1c6b4f9e2a8d3c5b7f1e6a4d9c2b8f5e3",
+      "model_type": "Stress Testing",
+      "technology": "Python + pandas",
+      "risk_rating": "CRITICAL",
+      "last_updated": "2024-10-15T17:30:00Z",
+      "validator": "Robert Chen",
+      "business_owner": "Enterprise Risk Management",
+      "model_description": "Enterprise stress testing framework for CCAR/DFAST regulatory submissions. Runs PD models under stressed macroeconomic scenarios and aggregates capital impact.",
+      "key_variables": [
+        "scenario_id",
+        "gdp_growth",
+        "unemployment_rate",
+        "interest_rate",
+        "property_price_index"
+      ],
+      "performance_metrics": {
+        "scenario_coverage": 0.98,
+        "backtesting_pass_rate": 0.94
+      },
+      "dependencies": [
+        "CRE-PD-001",
+        "CNI-PD-001",
+        "RES-MORT-PD-001",
+        "CC-PD-001",
+        "AUTO-PD-001",
+        "SB-PD-001",
+        "ECON-CAPITAL-001"
+      ],
+      "downstream_consumers": [],
+      "data_sources": [
+        "All PD Model Outputs",
+        "Economic Capital Output",
+        "Federal Reserve Scenario Database",
+        "Portfolio Database"
+      ],
+      "notes": "Enterprise stress testing framework. Consumes all PD models and economic capital for CCAR/DFAST regulatory stress testing. Runs quarterly for regulatory submissions."
+    },
+    {
+      "model_id": "MODEL-MONITOR-001",
+      "model_name": "MODEL-MONITOR",
+      "full_name": "Model Performance Monitoring Dashboard",
+      "current_version": "2.0",
+      "validation_status": "APPROVED",
+      "validation_date": "2024-05-20",
+      "file_path": "mock_data/models/MODEL_MONITOR_v2.0.py",
+      "file_hash": "sha256:b9d6f3a8c2e7b1f5a4d9c3b8f6e2a7d1c5b4f9e3a8d2c6b7f1e5a4d9c3b8f6e2",
+      "model_type": "Monitoring",
+      "technology": "Python + Tableau API",
+      "risk_rating": "LOW",
+      "last_updated": "2024-05-20T09:45:00Z",
+      "validator": "Michael Thompson",
+      "business_owner": "Model Risk Management",
+      "model_description": "Automated model performance monitoring system. Calculates PSI, CSI, AUC degradation, and triggers alerts for threshold breaches. Generates quarterly monitoring reports.",
+      "key_variables": [
+        "model_id",
+        "auc_current",
+        "auc_baseline",
+        "psi",
+        "csi"
+      ],
+      "performance_metrics": {
+        "uptime": 0.999,
+        "alert_accuracy": 0.92
+      },
+      "dependencies": [
+        "CRE-PD-001",
+        "CRE-LGD-001",
+        "CNI-PD-001",
+        "RES-MORT-PD-001",
+        "CC-PD-001"
+      ],
+      "downstream_consumers": [],
+      "data_sources": [
+        "Model Output Database",
+        "Model Registry",
+        "Production Score Database"
+      ],
+      "notes": "Automated model monitoring system. Tracks PSI, AUC degradation, and triggers alerts for all production models. Monitors 5 core PD models continuously."
+    }
+  ],
+  "metadata": {
+    "registry_version": "2.0",
+    "last_updated": "2024-12-07T13:30:00Z",
+    "total_models": 15,
+    "governance_framework": "SR 11-7 Model Risk Management",
+    "validation_frequency": "Annual",
+    "contact": "modelrisk@bank.example.com",
+    "dependency_graph_available": true,
+    "model_inventory_summary": {
+      "by_status": {
+        "APPROVED": 13,
+        "UNDER_REVIEW": 2
+      },
+      "by_type": {
+        "Credit Risk": 7,
+        "Reserve Calculation": 6,
+        "Capital Calculation": 1,
+        "Stress Testing": 1,
+        "Monitoring": 1
+      },
+      "by_technology": {
+        "SAS": 10,
+        "Python": 5
+      },
+      "by_risk_rating": {
+        "CRITICAL": 2,
+        "HIGH": 6,
+        "MEDIUM": 6,
+        "LOW": 1
+      }
+    },
+    "dependency_layers": {
+      "layer_1_source_models": [
+        "CRE-PD-001",
+        "CRE-LGD-001",
+        "CNI-PD-001",
+        "RES-MORT-PD-001",
+        "CC-PD-001",
+        "AUTO-PD-001",
+        "SB-PD-001"
+      ],
+      "layer_2_cecl_reserves": [
+        "CECL-CRE-001",
+        "CECL-CNI-001",
+        "CECL-RES-001",
+        "CECL-CARDS-001",
+        "CECL-AUTO-001",
+        "CECL-SB-001"
+      ],
+      "layer_3_capital": [
+        "ECON-CAPITAL-001"
+      ],
+      "layer_4_stress_testing": [
+        "STRESS-TEST-001"
+      ],
+      "cross_cutting_monitoring": [
+        "MODEL-MONITOR-001"
+      ]
+    },
+    "external_data_dependencies": {
+      "Bureau of Labor Statistics": {
+        "data_element": "unemployment_rate",
+        "dependent_models": [
+          "CRE-PD-001",
+          "CNI-PD-001",
+          "RES-MORT-PD-001",
+          "STRESS-TEST-001"
+        ],
+        "update_frequency": "Monthly",
+        "criticality": "HIGH",
+        "impact_if_unavailable": "4 direct models require revalidation, 5 downstream models require impact assessment"
+      },
+      "Credit Bureau Data": {
+        "data_element": "credit_scores",
+        "dependent_models": [
+          "RES-MORT-PD-001",
+          "CC-PD-001",
+          "AUTO-PD-001",
+          "SB-PD-001"
+        ],
+        "update_frequency": "Monthly",
+        "criticality": "HIGH"
+      },
+      "Federal Reserve Scenario Database": {
+        "data_element": "stress_scenarios",
+        "dependent_models": [
+          "STRESS-TEST-001"
+        ],
+        "update_frequency": "Quarterly",
+        "criticality": "CRITICAL"
+      }
+    }
+  }
+}

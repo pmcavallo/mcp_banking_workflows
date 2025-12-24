@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+
+# Claude local settings
+.claude/
+
+# Internal project files
+SESSION_CONTEXT.txt
+PROJECT_PAGE.md
+2025-12-20-mcp-project.md
+COMPLIANCE_AUDIT_REPORT.md
+
+# Internal presentation materials
+carousel/
+MCP Presentation.pptx
+
+# Generated output files
+CRE_PD_001_Onboarding_Brief.docx
+
+# Data generation scripts (not needed for users)
+create_*.py
+
+# Root-level test files (use tests/ folder instead)
+test_tools.py
+test_version_comparison.py
+
+# Windows artifacts
+nul
+
+# Environment
+.env
+*.env
+
+# OS
+.DS_Store
+Thumbs.db
